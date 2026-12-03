@@ -106,6 +106,11 @@ extension AppMainVC {
     updateCalendar(targetDate: newDate)
   }
 
+  func updateCalendarStyle() {
+    weekdayView.updateSymbols()
+    updateCalendar(targetDate: monthDate)
+  }
+
   func togglePinnedOnTop() {
     pinnedOnTop.toggle()
     popover?.behavior = pinnedOnTop ? .applicationDefined : .transient

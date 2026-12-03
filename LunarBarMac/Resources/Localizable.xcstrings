@@ -267,6 +267,23 @@
         }
       }
     },
+    "Calendar Style" : {
+      "comment" : "[Menu] Section title for calendar styles",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日历样式"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "日曆樣式"
+          }
+        }
+      }
+    },
     "Calendars" : {
       "comment" : "[Menu] Show or hide system calendars",
       "localizations" : {
@@ -1511,6 +1528,40 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "實心日期"
+          }
+        }
+      }
+    },
+    "First Day: Monday" : {
+      "comment" : "[Menu] Use Monday as the first day of a week",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一天为周一"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一天為週一"
+          }
+        }
+      }
+    },
+    "First Day: Sunday" : {
+      "comment" : "[Menu] Use Sunday as the first day of a week",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一天为周日"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第一天為週日"
           }
         }
       }
@@ -2842,6 +2893,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "今天"
+          }
+        }
+      }
+    },
+    "Week %lld" : {
+      "comment" : "Week number of a year, e.g., Week 45",
+      "localizations" : {
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%lld周"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "第%lld週"
           }
         }
       }

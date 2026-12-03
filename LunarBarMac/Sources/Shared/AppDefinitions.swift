@@ -44,6 +44,9 @@ enum Localized {
     static let menuTitleLight = String(localized: "Light", comment: "[Menu] Use the light appearance")
     static let menuTitleDark = String(localized: "Dark", comment: "[Menu] Use the dark appearance")
     static let menuTitleContentScale = String(localized: "Content Scale", comment: "[Menu] Section title for content scales")
+    static let menuTitleCalendarStyle = String(localized: "Calendar Style", comment: "[Menu] Section title for calendar styles")
+    static let menuTitleSundayFirst = String(localized: "First Day: Sunday", comment: "[Menu] Use Sunday as the first day of a week")
+    static let menuTitleMondayFirst = String(localized: "First Day: Monday", comment: "[Menu] Use Monday as the first day of a week")
     static let menuTitleScaleDefault = String(localized: "Default", comment: "[Menu] Content scale: default")
     static let menuTitleScaleCompact = String(localized: "Compact", comment: "[Menu] Content scale: compact")
     static let menuTitleScaleRoomy = String(localized: "Roomy", comment: "[Menu] Content scale: roomy")
@@ -92,6 +95,7 @@ enum Localized {
     static let holidayLabel = String(localized: "Holiday", comment: "Label for holidays")
     static let allDayLabel = String(localized: "all-day", comment: "Label for an all-day event")
     static let daysBetweenTemplate = String(localized: "%@ and %@ are %d day apart.", comment: "Template string used to show the distance between two dates")
+    static let weekNumberFormat = String(localized: "Week %lld", comment: "Week number of a year, e.g., Week 45")
 
     /// https://en.wikipedia.org/wiki/Solar_term
     static let solarTerms = [

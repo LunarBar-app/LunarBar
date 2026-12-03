@@ -15,6 +15,8 @@ import LunarBarKit
  Example: [ S M T W T F S ]
  */
 final class WeekdayView: NSStackView {
+  private var symbolLabels = [TextLabel]()
+
   init() {
     super.init(frame: .zero)
     distribution = .fillEqually
@@ -24,28 +26,40 @@ final class WeekdayView: NSStackView {
     setAccessibilityRole(.group)
     setAccessibilityLabel(Localized.UI.accessibilityWeekdayArea)
 
-    let shortSymbols = Calendar.solar.orderedVeryShortWeekdaySymbols
-    let fullSymbols = Calendar.solar.orderedWeekdaySymbols
-    Logger.assert(shortSymbols.count == fullSymbols.count, "Invalid weekday symbols")
-    Logger.assert(Calendar.solar.weekendIndices.count == 2, "Invalid weekend indices")
-
-    for index in 0..<shortSymbols.count {
+    for _ in 0..<Calendar.solar.numberOfDaysInWeek {
       let label = TextLabel()
       label.alignment = .center
       label.textColor = Colors.primaryLabel
       label.font = .mediumSystemFont(ofSize: Constants.fontSize)
-      label.stringValue = shortSymbols[index]
-      label.setAccessibilityLabel(fullSymbols[index])
-
       addArrangedSubview(label)
+      symbolLabels.append(label)
     }
 
-    updateAppearance()
+    updateSymbols()
   }
 
   @available(*, unavailable)
   required init?(coder: NSCoder) {
     fatalError("init(coder:) has not been implemented")
+  }
+
+  /// Reloads the symbols, ordered by the current first weekday.
+  func updateSymbols() {
+    let shortSymbols = Calendar.solar.orderedVeryShortWeekdaySymbols
+    let fullSymbols = Calendar.solar.orderedWeekdaySymbols
+    Logger.assert(shortSymbols.count == fullSymbols.count, "Invalid weekday symbols")
+    Logger.assert(Calendar.solar.weekendIndices.count == 2, "Invalid weekend indices")
+
+    guard shortSymbols.count == symbolLabels.count else {
+      return Logger.assertFail("Mismatched weekday symbols")
+    }
+
+    for (index, label) in symbolLabels.enumerated() {
+      label.stringValue = shortSymbols[index]
+      label.setAccessibilityLabel(fullSymbols[index])
+    }
+
+    updateAppearance()
   }
 
   func updateAppearance(increaseContrast: Bool = AppDesign.increaseContrast) {

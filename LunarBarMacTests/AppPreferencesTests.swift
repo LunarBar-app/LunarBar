@@ -10,6 +10,21 @@ import XCTest
 
 @MainActor
 final class AppPreferencesTests: XCTestCase {
+  func testCalendarStyleAppliesFirstWeekday() {
+    let original = AppPreferences.General.calendarStyle
+    defer { AppPreferences.General.calendarStyle = original }
+
+    AppPreferences.General.calendarStyle = .mondayFirst
+    XCTAssertEqual(Calendar.solar.firstWeekday, 2)
+
+    AppPreferences.General.calendarStyle = .sundayFirst
+    XCTAssertEqual(Calendar.solar.firstWeekday, 1)
+  }
+
+  func testWeekNumberFormat() {
+    XCTAssertEqual(String(format: Localized.Calendar.weekNumberFormat, 45), "第45周")
+  }
+
   func testSetEncodingDecoding() {
     AppPreferences.Mocked.setObjects.removeAll()
     XCTAssertEqual(AppPreferences.Mocked.setObjects, Set())

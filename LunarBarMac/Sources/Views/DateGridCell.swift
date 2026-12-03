@@ -212,9 +212,13 @@ extension DateGridCell {
         components.append(holidayLabel)
       }
 
-      // Formatted lunar date, e.g., 癸卯年冬月十五 (leading numbers are removed to be concise)
-      let lunarDate = Constants.lunarDateFormatter.string(from: cellDate)
-      components.append(lunarDate.removingLeadingDigits)
+      // Week number followed by the lunar date, e.g., 第45周 癸卯年冬月十五
+      let lunarDate = Constants.lunarDateFormatter.string(from: cellDate).removingLeadingDigits
+      if let weekNumber = Calendar.weekNumber(of: cellDate) {
+        components.append(String(format: Localized.Calendar.weekNumberFormat, weekNumber) + " " + lunarDate)
+      } else {
+        components.append(lunarDate)
+      }
 
       // Date ruler, e.g., "(10 days ago)" when hovering over a cell
       if let daysBetween = Calendar.solar.daysBetween(from: currentDate, to: cellDate) {

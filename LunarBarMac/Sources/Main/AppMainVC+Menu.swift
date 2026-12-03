@@ -272,6 +272,21 @@ private extension AppMainVC {
 
     menu.addSeparator()
 
+    // Calendar style preferences
+    menu.addItem(withTitle: Localized.UI.menuTitleCalendarStyle).isEnabled = false
+    [
+      (Localized.UI.menuTitleSundayFirst, CalendarStyle.sundayFirst),
+      (Localized.UI.menuTitleMondayFirst, CalendarStyle.mondayFirst),
+    ].forEach { (title: String, style: CalendarStyle) in
+      menu.addItem(withTitle: title) { [weak self] in
+        AppPreferences.General.calendarStyle = style
+        self?.updateCalendarStyle()
+      }
+      .setOn(AppPreferences.General.calendarStyle == style)
+    }
+
+    menu.addSeparator()
+
     // Accessibility options
     menu.addItem(withTitle: Localized.UI.menuTitleReduceMotion) { [weak self] in
       AppPreferences.Accessibility.reduceMotion.toggle()

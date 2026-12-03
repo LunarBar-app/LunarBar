@@ -39,6 +39,13 @@ enum AppPreferences {
 
     @Storage(key: "general.content-scale", defaultValue: .default)
     static var contentScale: ContentScale
+
+    @Storage(key: "general.calendar-style", defaultValue: .sundayFirst)
+    static var calendarStyle: CalendarStyle {
+      didSet {
+        Foundation.Calendar.firstWeekdayOverride = calendarStyle.firstWeekday
+      }
+    }
   }
 
   enum Calendar {
@@ -98,6 +105,21 @@ enum ContentScale: Double, Codable {
   case `default` = 1.0
   case compact = 0.9
   case roomy = 1.1
+}
+
+enum CalendarStyle: Codable {
+  case sundayFirst
+  case mondayFirst
+
+  /// Value of `Calendar.firstWeekday`.
+  var firstWeekday: Int {
+    switch self {
+    case .sundayFirst:
+      return 1
+    case .mondayFirst:
+      return 2
+    }
+  }
 }
 
 @MainActor

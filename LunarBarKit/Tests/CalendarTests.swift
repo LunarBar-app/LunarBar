@@ -98,6 +98,40 @@ final class CalendarTests: XCTestCase {
     XCTAssertEqual(Calendar.solar.component(.day, from: endOfMonth), 29)
   }
 
+  func testFirstWeekdayOverride() {
+    defer { Calendar.firstWeekdayOverride = nil }
+
+    Calendar.firstWeekdayOverride = 1
+    var sundayFirst = Calendar.solar
+    sundayFirst.locale = Locale(identifier: "en-US")
+    XCTAssertEqual(sundayFirst.firstWeekday, 1)
+    XCTAssertEqual(sundayFirst.orderedVeryShortWeekdaySymbols, ["S", "M", "T", "W", "T", "F", "S"])
+
+    Calendar.firstWeekdayOverride = 2
+    var mondayFirst = Calendar.solar
+    mondayFirst.locale = Locale(identifier: "zh-Hans")
+    XCTAssertEqual(mondayFirst.firstWeekday, 2)
+    XCTAssertEqual(mondayFirst.orderedVeryShortWeekdaySymbols, ["一", "二", "三", "四", "五", "六", "日"])
+  }
+
+  func testWeekNumberIgnoresFirstWeekday() {
+    guard let date = Calendar(identifier: .gregorian).date(from: DateComponents(year: 2025, month: 1, day: 5)) else {
+      return XCTFail("Failed to create date from components")
+    }
+
+    defer { Calendar.firstWeekdayOverride = nil }
+
+    Calendar.firstWeekdayOverride = 1
+    let sundayFirstWeek = Calendar.weekNumber(of: date)
+
+    Calendar.firstWeekdayOverride = 2
+    let mondayFirstWeek = Calendar.weekNumber(of: date)
+
+    XCTAssertNotNil(sundayFirstWeek)
+    XCTAssertEqual(sundayFirstWeek, mondayFirstWeek)
+    XCTAssertTrue((1...53).contains(sundayFirstWeek ?? 0))
+  }
+
   func testIsLastDayOfYear() {
     var components = DateComponents()
     components.year = 2024

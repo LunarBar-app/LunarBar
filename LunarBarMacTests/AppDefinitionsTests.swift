@@ -78,6 +78,48 @@ final class AppDefinitionsTests: XCTestCase {
   }
 
   @MainActor
+  func testCellShowsWeekNumber() throws {
+    let date = try XCTUnwrap(Calendar.solar.date(from: DateComponents(year: 2025, month: 1, day: 5)))
+    let expected = try XCTUnwrap(Calendar.weekNumber(of: date))
+    let cell = DateGridCell()
+    cell.updateViews(cellDate: date, cellEvents: [], monthDate: date, lunarInfo: nil)
+
+    var accessibilityLabels = [String]()
+    cell.view.enumerateDescendants { (view: NSView) in
+      if let label = view.accessibilityLabel(), !label.isEmpty {
+        accessibilityLabels.append(label)
+      }
+    }
+
+    XCTAssertTrue(
+      accessibilityLabels.contains { $0.contains(String(format: Localized.Calendar.weekNumberFormat, expected)) },
+      "Expected the week number in: \(accessibilityLabels)"
+    )
+  }
+
+  @MainActor
+  func testCellInfoOrdersWeekBeforeLunarDate() throws {
+    let date = try XCTUnwrap(Calendar.solar.date(from: DateComponents(year: 2025, month: 1, day: 5)))
+    let week = try XCTUnwrap(Calendar.weekNumber(of: date))
+    let lunarDate = DateFormatter.lunarDate.string(from: date).removingLeadingDigits
+    let cell = DateGridCell()
+    cell.updateViews(cellDate: date, cellEvents: [], monthDate: date, lunarInfo: nil)
+
+    var accessibilityLabels = [String]()
+    cell.view.enumerateDescendants { (view: NSView) in
+      if let label = view.accessibilityLabel(), !label.isEmpty {
+        accessibilityLabels.append(label)
+      }
+    }
+
+    let expected = String(format: Localized.Calendar.weekNumberFormat, week) + " " + lunarDate
+    XCTAssertTrue(
+      accessibilityLabels.contains { $0.contains(expected) },
+      "Expected \"\(expected)\" in: \(accessibilityLabels)"
+    )
+  }
+
+  @MainActor
   func testWeekdayContrastAndRestoration() {
     let view = WeekdayView()
     for increased in [false, true, false] {

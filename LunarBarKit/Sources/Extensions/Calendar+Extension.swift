@@ -7,6 +7,14 @@
 import Foundation
 
 public extension Calendar {
+  /// Overrides the first weekday of `solar`, 1 = Sunday, 2 = Monday, nil = follow the system.
+  ///
+  /// Guards the stored value with a lock because calendars are read from multiple threads.
+  static var firstWeekdayOverride: Int? {
+    get { firstWeekdayLock.withLock { storedFirstWeekdayOverride } }
+    set { firstWeekdayLock.withLock { storedFirstWeekdayOverride = newValue } }
+  }
+
   /// Returns a gregorian calendar, use Calendar.autoupdatingCurrent when possible.
   ///
   /// We must use a gregorian calendar to represent the solar system,
@@ -14,13 +22,38 @@ public extension Calendar {
   /// the reason is that the first weekday of a calendar can be customized.
   static var solar: Calendar {
     let current = autoupdatingCurrent
+    var calendar: Calendar
     if current.identifier == .gregorian {
-      return current
+      calendar = current
+    } else {
+      var gregorian = Calendar(identifier: .gregorian)
+      gregorian.firstWeekday = current.firstWeekday
+      calendar = gregorian
+    }
+
+    if let firstWeekdayOverride {
+      calendar.firstWeekday = firstWeekdayOverride
+    }
+
+    return calendar
+  }
+
+  /// Week number based on the system locale's week rules.
+  ///
+  /// This intentionally doesn't use `firstWeekdayOverride`, changing the first weekday
+  /// of the calendar shouldn't change which week a date belongs to.
+  static func weekNumber(of date: Date) -> Int? {
+    let current = autoupdatingCurrent
+    if current.identifier == .gregorian {
+      return current.component(.weekOfYear, from: date)
     }
 
     var gregorian = Calendar(identifier: .gregorian)
+    gregorian.locale = current.locale
+    gregorian.timeZone = current.timeZone
     gregorian.firstWeekday = current.firstWeekday
-    return gregorian
+    gregorian.minimumDaysInFirstWeek = current.minimumDaysInFirstWeek
+    return gregorian.component(.weekOfYear, from: date)
   }
 
   /// Returns a lunar calendar, basically the Chinese calendar.
@@ -151,6 +184,9 @@ public extension Calendar {
 // MARK: - Private
 
 private extension Calendar {
+  static let firstWeekdayLock = NSLock()
+  nonisolated(unsafe) static var storedFirstWeekdayOverride: Int?
+
   /**
    Properties like weekdaySymbols don't reflect changes to firstWeekday, this method reorders them.
    */
